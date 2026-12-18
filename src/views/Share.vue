@@ -28,7 +28,7 @@ export default {
     // 页面元素转图片
     toImage() {
       // 第一个参数是需要生成截图的元素,第二个是自己需要配置的参数,宽高等
-      console.log(this.$refs.imageTofile.offsetWidth)
+      console.debug(this.$refs.imageTofile.offsetWidth)
       html2canvas(this.$refs.imageTofile, {
         backgroundColor: null,
         width: this.$refs.imageTofile.offsetWidth - .5, // 处理安卓多出来一部分的情况
@@ -39,7 +39,7 @@ export default {
       }).then(canvas => {
         let url = canvas.toDataURL("image/png")
         this.htmlUrl = url // 把生成的base64位图片上传到服务器,生成在线图片地址
-        console.log(url)
+        console.debug(url)
       })
     }
   }

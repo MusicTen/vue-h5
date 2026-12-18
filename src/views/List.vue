@@ -1,6 +1,6 @@
 <template>
   <div class="list">
-    <Header :isShow="!1"></Header>
+    <AppHeader :isShow="!1"></AppHeader>
     <div class="content">
       <!-- Your real loaded data goes in here. -->
       <transition-group class="ul" tag="ul">
@@ -43,17 +43,17 @@
         </div>
       </div>
     </div>
-    <Footer :index="1"></Footer>
+    <AppFooter :index="1"></AppFooter>
   </div>
 </template>
 <script>
-import Header from "@/components/common/Header";
-import Footer from "@/components/common/Footer";
+import AppHeader from "@/components/common/Header";
+import AppFooter from "@/components/common/Footer";
 import CircleProgress from "@/components/content/CircleProgress";
 export default {
   components: {
-    Header,
-    Footer,
+    AppHeader,
+    AppFooter,
     CircleProgress
   },
   data() {
@@ -146,9 +146,9 @@ export default {
       let index = Math.round(Math.random() * 8)
       let item = this.datas[index]
       item.id = 'id' + +new Date()
-      console.log(item.id)
+      console.debug(item.id)
       this.datas.unshift(item)
-      console.log(this.datas)
+      console.debug(this.datas)
     },
     goPullto() {
       this.$router.push({path: '/pullto'});
@@ -158,16 +158,16 @@ export default {
     }
   },
   beforeCreate() {
-    console.log("list-beforeCreate");
+    console.debug("list-beforeCreate");
   },
   created() {
-    console.log("list-created");
+    console.debug("list-created");
   },
   mounted() {
-    console.log("list-mounted");
+    console.debug("list-mounted");
   },
   destroyed() {
-    console.log("list-destroyed");
+    console.debug("list-destroyed");
   }
 };
 </script>

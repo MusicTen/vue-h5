@@ -13,7 +13,7 @@
 </template>
 <script>
 export default {
-  name: "Footer",
+  name: "AppFooter",
   props: {
     index: {
       default: 0,
@@ -60,7 +60,7 @@ export default {
       if (currenHash.indexOf("/") > -1) {
         currenHash = "/" + currenHash.split("/")[1];
       }
-      console.log(currenHash);
+      console.debug(currenHash);
       this.currentIndex = this.tabbar.findIndex(value =>
         value.path.includes(currenHash)
       );

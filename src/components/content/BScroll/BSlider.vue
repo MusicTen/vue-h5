@@ -53,7 +53,7 @@ export default {
         }
       })
       this.slider.on('scrollEnd', () => {
-        console.log(this.slider.getCurrentPage())
+        console.debug(this.slider.getCurrentPage())
         this.currentIndex = this.slider.getCurrentPage().pageX // 轮播到下一张，获取当前的index
       })
     }

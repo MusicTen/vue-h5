@@ -63,7 +63,7 @@ export default {
   },
   computed: {},
   mounted() {
-    console.log('acircle', this.data);
+    console.debug('acircle', this.data);
   },
   methods: {
     seeDetails(idx, type) {

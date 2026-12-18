@@ -109,11 +109,11 @@ export default {
       this.rolling = true;
       const { wheelDeg, prizeList } = this;
       const random = Math.floor(Math.random() * prizeList.length);
-      console.log(random);
+      console.debug(random);
       this.wheelDeg = wheelDeg - (wheelDeg % 360) + 6 * 360 + (360 - (360 / prizeList.length) * random);
       setTimeout(() => {
         this.rolling = false;
-        console.log("Result：" + prizeList[random].name);
+        console.debug("Result：" + prizeList[random].name);
       }, 4500);
     }
   },

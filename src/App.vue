@@ -20,7 +20,7 @@ export default {
   watch: {
     $route() {
       // vue路由切换过渡效果
-      console.log(this.$router.history.current.name);
+      console.debug(this.$router.history.current.name);
       let isBack = this.$router.isBack;
       if (isBack) {
         this.transitionName = "slide-right";

@@ -1,12 +1,12 @@
 <template>
   <div class="home">
-    <Header></Header>
+    <AppHeader></AppHeader>
     <div class="scroll">
       <ul>
         <li v-for="(item, index) in nav" :class="{current: currentIdx == index}" :key="index" @click="switchNav(index)">{{ item }}</li>
       </ul>
     </div>
-    <div class="swiper-container swiper-container-autoheight">
+    <div class="swiper swiper-container swiper-container-autoheight">
       <div class="swiper-wrapper">
         <div class="swiper-slide" v-for="(item, index) in this.components" :key="index">
           <!-- <keep-alive> -->
@@ -18,15 +18,15 @@
   </div>
 </template>
 <script>
-import Header from "@/components/common/Header";
+import AppHeader from "@/components/common/Header";
 import Follow from "@/components/content/Acircle";
 import Popular from "@/components/content/Acircle";
 import Photoset from "@/components/content/Photoset";
-import Swiper from "swiper";
+import Swiper from "swiper/bundle";
 
 export default {
   components: {
-    Header,
+    AppHeader,
     Follow,
     Popular,
     Photoset

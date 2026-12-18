@@ -1,6 +1,6 @@
 <template>
   <div class="content">
-    <Header :isShow="!1"></Header>
+    <AppHeader :isShow="!1"></AppHeader>
     <div class="wrapper" ref="wrapper">
       <ul class="tab-list" ref="tabList">
         <li class="tab-item" v-for="item in navList" :key="item.id" @click="change(item)">
@@ -15,20 +15,20 @@
     <transition name="fade">
       <EditPopup v-if="showPopup" @close="close"></EditPopup>
     </transition>
-    <Footer :index="2"></Footer>
+    <AppFooter :index="2"></AppFooter>
   </div>
 </template>
 
 <script>
-import Header from "@/components/common/Header";
-import Footer from "@/components/common/Footer";
+import AppHeader from "@/components/common/Header";
+import AppFooter from "@/components/common/Footer";
 import EditPopup from "@/components/content/EditPopup";
 import GoodsListRender from "@/components/content/BScroll/GoodsListRender";
 import BScroll from "better-scroll";
 export default {
   components: {
-    Header,
-    Footer,
+    AppHeader,
+    AppFooter,
     EditPopup,
     GoodsListRender
   },

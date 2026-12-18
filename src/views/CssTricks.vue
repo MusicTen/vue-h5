@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Header></Header>
+    <AppHeader></AppHeader>
     <div class="tricks">
       <div id="square"></div>
       <div id="rectangle"></div>
@@ -16,10 +16,10 @@
   </div>
 </template>
 <script>
-import Header from "@/components/common/Header";
+import AppHeader from "@/components/common/Header";
 export default {
   components: {
-    Header
+    AppHeader
   }
 };
 </script>

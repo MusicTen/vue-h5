@@ -1,11 +1,11 @@
 <template>
 	<div>
-		<Header></Header>
+		<AppHeader></AppHeader>
 		<div class="inputBox">
 			<input type="text" v-model="query" placeholder="搁这儿输入..." />
 			<img src="../assets/img/search.png" alt />
 		</div>
-    <div class="swiper-container1">
+    <div class="swiper swiper-container1">
       <div class="swiper-wrapper">
         <div class="swiper-slide" v-for="(item, index) in tips" :key="index">{{ item }}</div>
       </div>
@@ -34,7 +34,7 @@
 			</transition-group>
 		</div>
     <h3 class="hot">冷门推荐</h3>
-    <div class="swiper-container2 swiper-no-swiping">
+    <div class="swiper swiper-container2 swiper-no-swiping">
       <div class="swiper-wrapper">
         <div class="swiper-slide" v-for="(v, i) in nameList" :key="i">
           <span>{{ v.name }}成功领取{{ v.value | Format }}元，打款已到账</span>{{ v.date }}
@@ -44,13 +44,13 @@
 	</div>
 </template>
 <script>
-import Swiper from 'swiper'
-import Header from '@/components/common/Header'
+import Swiper from 'swiper/bundle'
+import AppHeader from '@/components/common/Header'
 import TextScroll from '@/components/content/TextScroll'
 import Velocity from 'velocity-animate'
 export default {
 	components: {
-		Header, TextScroll
+		AppHeader, TextScroll
 	},
 	data() {
 		return {

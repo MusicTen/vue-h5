@@ -29,7 +29,7 @@ export default {
     }
   },
   mounted() {
-    console.log('test')
+    console.debug('test')
     this.init()
   },
   methods: {

@@ -1,6 +1,6 @@
 <template>
   <div class="content">
-    <Header></Header>
+    <AppHeader></AppHeader>
     <div v-if="!datas" class="skeleton">
       <!-- Displays if datas is not set.
         Options
@@ -18,12 +18,12 @@
   </div>
 </template>
 <script>
-import Header from "@/components/common/Header";
+import AppHeader from "@/components/common/Header";
 import Acircle from "@/components/content/Acircle";
 import { InstagramLoader } from "vue-content-loader"; // 骨架屏
 export default {
   components: {
-    Header,
+    AppHeader,
     Acircle,
     InstagramLoader
   },

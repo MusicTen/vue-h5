@@ -101,7 +101,7 @@ export default {
       }
     },
     del(id) {
-      console.log(id);
+      console.debug(id);
       this.$store.commit("del", id);
     },
     add(id) {

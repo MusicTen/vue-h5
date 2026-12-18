@@ -44,7 +44,7 @@
       type(val) {
         let typeVal = val > 8 ? Math.floor(Math.random() * 8) : val - 1
         this.foods = data.goods[typeVal].foods
-        console.log(this.foods)
+        console.debug(this.foods)
       }
     },
     mounted() {
@@ -59,16 +59,16 @@
           probeType: 3
         })
         this.scroll.on('scrollStart', () => {
-          console.log('scrollStart')
+          console.debug('scrollStart')
         })
         this.scroll.on('scroll', (pos) => {
-          console.log('pos:', pos)
+          console.debug('pos:', pos)
         })
         this.scroll.on('scrollEnd', () => {
-          console.log('scrollEnd')
+          console.debug('scrollEnd')
         })
         this.scroll.on('dblclick', (e) => {
-          console.log('dblclick:', e)
+          console.debug('dblclick:', e)
         })
       })
     },

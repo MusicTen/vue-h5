@@ -44,14 +44,14 @@ export default {
   methods: {
     onPullingDown() {
       setTimeout(() => {
-        console.log('pulling down and load data')
+        console.debug('pulling down and load data')
         this.navLists.unshift('小视频' + Math.floor(Math.random() * 9))
         this.$refs.minirefresh.endDownLoading(true)
       }, 600)
     },
     onPullingUp() {
       setTimeout(() => {
-        console.log('pulling up and load data')
+        console.debug('pulling up and load data')
         this.navLists.push('Vlog' + Math.floor(Math.random() * 9))
         this.$refs.minirefresh.endUpLoading(this.navLists.length >= 20)
       }, 600)

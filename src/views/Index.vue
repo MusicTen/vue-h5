@@ -1,8 +1,8 @@
 <template>
   <div class="index">
-    <Header :isShow="!1"></Header>
+    <AppHeader :isShow="!1"></AppHeader>
     <Slider :imgData="lists"></Slider>
-    <div class="swiper-container">
+    <div class="swiper swiper-container">
       <div class="swiper-wrapper">
         <div class="swiper-slide" v-for="(item, index) in carLists" :key="index"><img :src="item" alt=""></div>
       </div>
@@ -14,7 +14,7 @@
     </div>
     <BSlider :lists="carLists"></BSlider>
     <!-- <v-distpicker province="广东省" city="广州市" area="海珠区"></v-distpicker> -->
-    <Footer :index="0"></Footer>
+    <AppFooter :index="0"></AppFooter>
     <vue-draggable-resizable :w="100" :h="100" v-on:dragging="onDrag" :parent="true">
       <p>Hello! I‘m a flexible component. You can drag me around and you can resize me.<br>
       X: {{ x }} / Y: {{ y }} - Width: {{ width }} / Height: {{ height }}</p>
@@ -22,17 +22,17 @@
   </div>
 </template>
 <script>
-import Swiper from "swiper";
+import Swiper from "swiper/bundle";
 // import VDistpicker from 'v-distpicker'
-import Header from "@/components/common/Header";
-import Footer from "@/components/common/Footer";
+import AppHeader from "@/components/common/Header";
+import AppFooter from "@/components/common/Footer";
 import Slider from "@/components/content/Slider.vue";
 import BSlider from "@/components/content/BScroll/BSlider.vue";
 import VueDraggableResizable from 'vue-draggable-resizable'
 export default {
   components: {
-    Header,
-    Footer,
+    AppHeader,
+    AppFooter,
     Slider,
     BSlider,
     // VDistpicker
@@ -59,13 +59,13 @@ export default {
     }
   },
   beforeCreate() {
-    console.log("index-beforeCreate")
+    console.debug("index-beforeCreate")
   },
   created() {
-    console.log("index-created")
+    console.debug("index-created")
   },
   mounted() {
-    console.log("index-mounted")
+    console.debug("index-mounted")
     this.init()
   },
   methods: {
@@ -92,7 +92,7 @@ export default {
     }
   },
   destroyed() {
-    console.log("index-destroyed")
+    console.debug("index-destroyed")
   }
 };
 </script>

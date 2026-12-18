@@ -19,15 +19,14 @@
         </li>
       </ul>
     </div>
-    <Footer :index="3"></Footer>
+    <AppFooter :index="3"></AppFooter>
   </div>
 </template>
 <script>
-import Footer from "@/components/common/Footer";
-import { setTimeout } from "timers";
+import AppFooter from "@/components/common/Footer";
 export default {
   components: {
-    Footer
+    AppFooter
   },
   data() {
     return {

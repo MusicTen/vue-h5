@@ -18,10 +18,10 @@ export default {
       this.$router.push('/')
     },
     click1: _debounce(function() {
-      console.log(1, this.index)
+      console.debug(1, this.index)
     }, 500),
     click2: _throttle(function() {
-      console.log(2)
+      console.debug(2)
     }, 1000)
   }
 };

@@ -6,7 +6,7 @@
 </template>
 <script>
 export default {
-  name: "Header",
+  name: "AppHeader",
   props: {
     isShow: {
       type: Boolean,

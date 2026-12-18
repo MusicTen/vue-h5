@@ -1,18 +1,18 @@
 <template>
   <div class="home">
-    <Header></Header>
+    <AppHeader></AppHeader>
     <Guage></Guage>
     <Radar></Radar>
   </div>
 </template>
 <script>
-import Header from "@/components/common/Header";
+import AppHeader from "@/components/common/Header";
 import Guage from "@/components/content/Guage";
 import Radar from "@/components/content/Radar";
 
 export default {
   components: {
-    Header,
+    AppHeader,
     Guage,
     Radar
   },
