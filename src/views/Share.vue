@@ -3,10 +3,10 @@
     <div class="main" ref="imageTofile">
       <h5>我的logo</h5>
       <img src="../assets/img/logo.png" alt="">
-      <img :src="imgUrl" alt="">
+      <img src="../assets/img/car/headImg.jpg" alt="">
     </div>
-    <img class="draw" :src="htmlUrl" />
-    <a class="download" :href="htmlUrl" download="">下载分享</a>
+    <img v-if="htmlUrl" class="draw" :src="htmlUrl" />
+    <a v-if="htmlUrl" class="download" :href="htmlUrl" download="share.png">下载分享</a>
     <!-- download属性是HTML5新增的属性 -->
   </div>
 </template>
@@ -15,7 +15,6 @@ import html2canvas from "html2canvas"
 export default {
   data() {
     return {
-      imgUrl: 'http://pic1.win4000.com/wallpaper/c/53cdd1f7c1f21.jpg',
       htmlUrl: ''
     }
   },

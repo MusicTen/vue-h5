@@ -68,7 +68,7 @@ export default {
   },
   methods: {
     choose(index, path) {
-      // console.log(index, path)
+      if (this.$route.path === path) return;
       this.currentIndex = index;
       // console.log(this.$router)
       this.$router.push({ path: path });

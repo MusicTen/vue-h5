@@ -3,7 +3,7 @@
     <div class="infor">
       <img src="../assets/img/car/headImg.jpg" alt>
       <img class="bg" src="../assets/img/car/headImg.jpg" alt>
-      <h4 @click="test">yesterday</h4>
+      <h4 @click="more">yesterday</h4>
       <p>资料完成度60%></p>
       <span @click="more">&#xbb;</span>
       <button @click="add">签到+10积分</button>
@@ -77,9 +77,6 @@ export default {
     }, 100);
   },
   methods: {
-    test() {
-      this.$router.push({ path: "/test" })
-    },
     more() {
       this.$router.push({ path: "/timeline" })
     },
@@ -229,6 +226,7 @@ export default {
       transform: translate(0);
     }
     li:last-child {
+      pointer-events: none;
       opacity: 0;
     }
   }

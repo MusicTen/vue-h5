@@ -23,6 +23,7 @@ import Follow from "@/components/content/Acircle";
 import Popular from "@/components/content/Acircle";
 import Photoset from "@/components/content/Photoset";
 import Swiper from "swiper/bundle";
+import { follow, popular } from "@/assets/js/circle-posts";
 
 export default {
   components: {
@@ -35,153 +36,11 @@ export default {
     return {
       components: [
         {
-          data: [
-            {
-              type: 'follow',
-              circleName: "职场那些事er",
-              circleImg:
-                "https://img.awesomes.cn/thumbs/told/1502145019183-2769-1403.png",
-              concernType: "职场人士",
-              concernNum: "25万",
-              topThreeImgs: [
-                "https://img.awesomes.cn/thumbs/told/151009142408-2-1.jpg",
-                "https://img.awesomes.cn/thumbs/told/1512573259656-1-1146.png",
-                "https://img.awesomes.cn/ts/q5/8686520736.png"
-              ],
-              title: "这是我见过怼马云最恨的",
-              summary:
-                "马云谈996归根到底是希望员工倾注在工作上更多的经历，回头看马云的成长史，做老师的时候又花了多少精力在本职工作上呢？",
-              imgs: [
-                require("../assets/img/car/plan1.jpg"),
-                require("../assets/img/car/plan2.jpg"),
-                require("../assets/img/car/plan3.jpg"),
-                require("../assets/img/car/plan4.jpg"),
-                require("../assets/img/car/plan5.jpg"),
-                require("../assets/img/car/plan7.jpg")
-              ],
-              publisher: "首席内幕官",
-              publisherImg:
-                "https://img.awesomes.cn/thumbs/told/1501194606870-2752-2679.png",
-              hotcomment: {
-                commentator: "我是一个杠精",
-                comment: "马爸爸为我们证实了一个道理: 好好干本职工作是没有前途的。"
-              },
-              commentNum: 755,
-              agreeNum: 255,
-              shareNum: 126,
-              collectNum: 36
-            },
-            {
-              type: 'follow',
-              circleName: "单身那些事er",
-              circleImg:
-                "https://img.awesomes.cn/thumbs/told/1501659570879-2760-3572.png",
-              concernType: "单身男女",
-              concernNum: "21万",
-              topThreeImgs: [
-                "https://img.awesomes.cn/thumbs/told/1503873384793-2097-5604.png",
-                "https://img.awesomes.cn/thumbs/told/151007151140-31-1.png",
-                "https://img.awesomes.cn/thumbs/told/151113202902-26.jpg"
-              ],
-              title: "这是我见过怼马云最恨的",
-              summary:
-                "本来是想帮朋友吓跑相亲对象，没想到对方居然一开始就知道？？这样的相亲对象太沙(可)雕(爱)了！来感受一下hahahahahahaha",
-              imgs: [
-                require("../assets/img/car/plan1.jpg"),
-                require("../assets/img/car/plan2.jpg"),
-                require("../assets/img/car/plan3.jpg"),
-                require("../assets/img/car/plan4.jpg"),
-                require("../assets/img/car/plan5.jpg"),
-                require("../assets/img/car/plan7.jpg")
-              ],
-              publisher: "皮咔皮咔皮卡丘",
-              publisherImg:
-                "https://img.awesomes.cn/thumbs/told/151113193658-77.jpg",
-              hotcomment: {
-                commentator: "我是一个杠精",
-                comment: "马爸爸为我们证实了一个道理: 好好干本职工作是没有前途的。"
-              },
-              commentNum: 359,
-              agreeNum: 137,
-              shareNum: 86,
-              collectNum: 49
-            }
-          ],
+          data: follow,
           component: 'Follow'
-        }, 
+        },
         {
-          data: [
-            {
-              type: 'popular',
-              circleName: "热门那些事er",
-              circleImg:
-                "https://img.awesomes.cn/thumbs/told/1502145019183-2769-1403.png",
-              concernType: "职场人士",
-              concernNum: "25万",
-              topThreeImgs: [
-                "https://img.awesomes.cn/thumbs/told/151009142408-2-1.jpg",
-                "https://img.awesomes.cn/thumbs/told/1512573259656-1-1146.png",
-                "https://img.awesomes.cn/ts/q5/8686520736.png"
-              ],
-              title: "这是我见过怼马云最恨的",
-              summary:
-                "马云谈996归根到底是希望员工倾注在工作上更多的经历，回头看马云的成长史，做老师的时候又花了多少精力在本职工作上呢？",
-              imgs: [
-                require("../assets/img/car/plan7.jpg"),
-                require("../assets/img/car/plan5.jpg"),
-                require("../assets/img/car/plan4.jpg"),
-                require("../assets/img/car/plan3.jpg"),
-                require("../assets/img/car/plan2.jpg"),
-                require("../assets/img/car/plan1.jpg")
-              ],
-              publisher: "首席内幕官",
-              publisherImg:
-                "https://img.awesomes.cn/thumbs/told/1501194606870-2752-2679.png",
-              hotcomment: {
-                commentator: "我是一个杠精",
-                comment: "马爸爸为我们证实了一个道理: 好好干本职工作是没有前途的。"
-              },
-              commentNum: 755,
-              agreeNum: 255,
-              shareNum: 126,
-              collectNum: 36
-            },
-            {
-              type: 'popular',
-              circleName: "单身那些事er",
-              circleImg:
-                "https://img.awesomes.cn/thumbs/told/1501659570879-2760-3572.png",
-              concernType: "单身男女",
-              concernNum: "21万",
-              topThreeImgs: [
-                "https://img.awesomes.cn/thumbs/told/1503873384793-2097-5604.png",
-                "https://img.awesomes.cn/thumbs/told/151007151140-31-1.png",
-                "https://img.awesomes.cn/thumbs/told/151113202902-26.jpg"
-              ],
-              title: "这是我见过怼马云最恨的",
-              summary:
-                "本来是想帮朋友吓跑相亲对象，没想到对方居然一开始就知道？？这样的相亲对象太沙(可)雕(爱)了！来感受一下hahahahahahaha",
-              imgs: [
-                require("../assets/img/car/plan7.jpg"),
-                require("../assets/img/car/plan5.jpg"),
-                require("../assets/img/car/plan4.jpg"),
-                require("../assets/img/car/plan3.jpg"),
-                require("../assets/img/car/plan2.jpg"),
-                require("../assets/img/car/plan1.jpg")
-              ],
-              publisher: "皮咔皮咔皮卡丘",
-              publisherImg:
-                "https://img.awesomes.cn/thumbs/told/151113193658-77.jpg",
-              hotcomment: {
-                commentator: "我是一个杠精",
-                comment: "马爸爸为我们证实了一个道理: 好好干本职工作是没有前途的。"
-              },
-              commentNum: 359,
-              agreeNum: 137,
-              shareNum: 86,
-              collectNum: 49
-            }
-          ],
+          data: popular,
           component: 'Popular'
         }, {
           data: [
@@ -208,8 +67,6 @@ export default {
   },
   mounted() {
     this.init()
-    sessionStorage.setItem('Follow', JSON.stringify(this.components[0].data))
-    sessionStorage.setItem('Popular', JSON.stringify(this.components[1].data))
   },
   methods: {
     init() {

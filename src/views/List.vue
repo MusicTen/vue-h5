@@ -16,7 +16,7 @@
           <circle-progress
             class="progress"
             ref="$circle"
-            :id="item.id + +new Date()"
+            :id="item.id"
             :progress="item.progress"
             :barColor="(item.progress > 35 ? (item.progress > 65 ? barColor[2] : barColor[1]) : barColor[0])"
             :backgroundColor="item.progress > 35 ? (item.progress > 65 ? backgroundColor[2] : backgroundColor[1]) : backgroundColor[0]"
@@ -143,12 +143,8 @@ export default {
   },
   methods: {
     add() {
-      let index = Math.round(Math.random() * 8)
-      let item = this.datas[index]
-      item.id = 'id' + +new Date()
-      console.debug(item.id)
-      this.datas.unshift(item)
-      console.debug(this.datas)
+      const index = Math.floor(Math.random() * this.datas.length)
+      this.datas.unshift({ ...this.datas[index], id: this.id++ })
     },
     goPullto() {
       this.$router.push({path: '/pullto'});

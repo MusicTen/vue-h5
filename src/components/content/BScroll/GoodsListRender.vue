@@ -5,7 +5,7 @@
         <ul class="foods-wrapper">
           <li v-for="(food, index) in foods" :key="index" class="food-item border-1px">
             <div class="icon">
-              <img width="60" height="60" v-lazy="food.icon">
+              <img width="60" height="60" v-lazy="{ src: food.icon, error: fallbackIcon }" alt="">
             </div>
             <div class="content">
               <h2 class="name">{{food.name}}</h2>
@@ -37,14 +37,21 @@
     },
     data() {
       return {
-        foods: data.goods[this.type - 1].foods
+        fallbackIcon: require('@/assets/img/plan/4.png')
+      }
+    },
+    computed: {
+      foods() {
+        // 频道数量多于示例数据组数，按顺序重复使用示例
+        return data.goods[(this.type - 1) % data.goods.length].foods
       }
     },
     watch: {
-      type(val) {
-        let typeVal = val > 8 ? Math.floor(Math.random() * 8) : val - 1
-        this.foods = data.goods[typeVal].foods
-        console.debug(this.foods)
+      type() {
+        this.$nextTick(() => {
+          this.scroll.refresh()
+          this.scroll.scrollTo(0, 0)
+        })
       }
     },
     mounted() {

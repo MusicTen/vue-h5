@@ -35,14 +35,30 @@ export default {
   data() {
     return {
       // navList: this.$store.state.CurrentNavList,
-      currentTabIndex: 1,
       showPopup: false
     };
   },
   computed: {
     // 由于 Vuex 的状态存储是响应式的，从 store 实例中读取状态最简单的方法就是在计算属性中返回某个状态
+    currentTabIndex() {
+      const id = Number(this.$route.params.type);
+      return this.$store.state.NavList.some(item => item.id === id) ? id : 1;
+    },
     navList() {
       return this.$store.state.CurrentNavList;
+    }
+  },
+  watch: {
+    currentTabIndex: {
+      immediate: true,
+      handler(id) {
+        if (this.$route.name !== "news") return;
+        // 直接打开已添加频道的链接时，恢复该频道
+        if (!this.navList.some(item => item.id === id)) {
+          this.$store.commit("add", id);
+        }
+        this.$nextTick(this.scrollToTab);
+      }
     }
   },
   mounted() {
@@ -58,9 +74,8 @@ export default {
           scrollY: false, // 忽略竖直方向的滚动
           eventPassthrough: "vertical"
         });
-      } else {
-        this.scroll.refresh(); // 重新计算better-scroll，当DOM结构发生变化的时候务必要调用确保滚动的效果正常
       }
+      this.scrollToTab();
     });
   },
   updated() {
@@ -71,35 +86,26 @@ export default {
   },
   methods: {
     change(item) {
-      if (item !== undefined) {
-        this.currentTabIndex = item.id;
+      if (item.id !== this.currentTabIndex) {
+        this.$router.push(`/news/${item.id}`);
       }
-      // 以下部分编写点击相应的navList item时，渲染的逻辑代码
-      this.$router.push(`/news/${ this.currentTabIndex }`);
-      // 实现移动端导航点击自动滑动效果
-      const viewportWidth = this.$store.state.windowWidth;
-      const tabListWidth = this.$refs.tabList.clientWidth;
-      const minTranslate = Math.min(0, viewportWidth - tabListWidth);
-      const middleTranslate = viewportWidth / 2;
-      const items = this.$refs.tabList.children;
-      let width = 0;
-      this.navList.every((v, i) => {
-        if (v.id === item.id) {
-          return false;
-        }
-        width += items[i].clientWidth;
-        return true;
-      });
-      let translate = middleTranslate - width;
-      translate = Math.max(minTranslate, Math.min(0, translate));
-      // 实例调用scrollTo方法(x横轴坐标、y纵轴坐标、滚动动画执行的时长)
-      this.scroll.scrollTo(translate, 0, 700);
+    },
+    scrollToTab() {
+      if (!this.scroll) return;
+      this.scroll.refresh();
+      const active = this.$refs.tabList.querySelector(".active");
+      if (active) this.scroll.scrollToElement(active.parentNode, 0, true);
     },
     add() {
       this.showPopup = true;
     },
     close() {
       this.showPopup = false;
+      if (this.navList.length && !this.navList.some(item => item.id === this.currentTabIndex)) {
+        this.change(this.navList[0]);
+      } else {
+        this.scrollToTab();
+      }
     }
   }
 };

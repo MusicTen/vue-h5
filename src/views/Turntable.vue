@@ -34,7 +34,7 @@
               class="prize-item"
               :style="`transform: rotate(${(360 / prizeList.length) * index}deg)`"
             >
-              <div class="prize-icon"><img :src="item.icon" /></div>
+              <div class="prize-icon"><img :src="item.icon" alt="" @error="item.icon = fallbackIcon" /></div>
               <div class="prize-name">{{ item.name }}</div>
             </div>
           </div>
@@ -48,6 +48,7 @@ export default {
   name: "turntable",
   data() {
     return {
+      fallbackIcon: require("../assets/img/plan/1.png"),
       freeze: false,
       rolling: false,
       wheelDeg: 0,
